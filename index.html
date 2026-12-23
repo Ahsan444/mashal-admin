@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Mashal admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="login-form">
+    <h1>Mashal admin</h1>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="login-error" class="error" role="alert"></p>
+    <button class="primary">Sign in</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>Mashal admin</h1>
+    <button id="sign-out">Sign out</button>
+  </header>
+  <main>
+    <nav id="tabs" aria-label="Lists"></nav>
+    <p id="message" role="status"></p>
+    <section id="list"></section>
+  </main>
+</div>
+
+<dialog id="suspend">
+  <form id="suspend-form" method="dialog">
+    <h2 id="suspend-title"></h2>
+    <label>Reason (the owner sees this)<textarea id="reason" maxlength="300" rows="4" required></textarea></label>
+    <div class="actions">
+      <button type="button" id="suspend-cancel">Cancel</button>
+      <button class="danger">Suspend</button>
+    </div>
+  </form>
+</dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

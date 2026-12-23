@@ -1,0 +1,30 @@
+:root { --accent: #6a3fb5; --danger: #b3261e; --line: #ddd8e6; --muted: #5d5768; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1d1a24; background: #f8f6fb; }
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+p { margin: .35rem 0; overflow-wrap: anywhere; white-space: pre-line; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem max(1rem, calc(50vw - 24rem)); background: var(--accent); color: #fff; }
+#app main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+#login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+#login form { width: min(22rem, 100%); }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input, textarea { font: inherit; padding: .6rem; border: 1px solid #857e92; border-radius: 8px; width: 100%; }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem; border: 1px solid #857e92; border-radius: 8px; background: #fff; color: #1d1a24; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary, nav button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--danger); border-color: var(--danger); }
+:focus-visible { outline: 3px solid #b79aeb; outline-offset: 2px; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+article { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+article.plain { grid-template-columns: 1fr; }
+article img { width: 7rem; height: 7rem; object-fit: cover; border-radius: 8px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); font-weight: 600; }
+.error:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+dialog { width: min(28rem, calc(100% - 2rem)); border: 0; border-radius: 12px; padding: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+@media (max-width: 30rem) { article { grid-template-columns: 1fr; } article img { width: 100%; height: 10rem; } }
