@@ -22,13 +22,59 @@
 
 <div id="app" hidden>
   <header>
-    <h1>Mashal admin</h1>
-    <button id="sign-out">Sign out</button>
+    <div class="who">
+      <h1 id="welcome">Welcome back</h1>
+      <p id="health" data-state="checking" role="status">Checking…</p>
+    </div>
+    <button id="owl" type="button" aria-label="Show the owl's tip">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g class="body">
+          <path d="M36 34 23 22l2 18zM64 34l13-12-2 18z" fill="#6a3fb5"/>
+          <ellipse cx="50" cy="62" rx="30" ry="32" fill="#6a3fb5"/>
+          <ellipse cx="50" cy="71" rx="19" ry="20" fill="#ebddff"/>
+          <ellipse cx="42" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
+          <ellipse cx="58" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
+          <circle cx="38" cy="49" r="11" fill="#fff" stroke="#260058" stroke-width="2.2"/>
+          <circle cx="62" cy="49" r="11" fill="#fff" stroke="#260058" stroke-width="2.2"/>
+          <g class="pupils"><circle cx="38" cy="49" r="4.6" fill="#260058"/><circle cx="62" cy="49" r="4.6" fill="#260058"/></g>
+          <path class="smile" d="M32.5 51a5.5 4.5 0 0 1 11 0M56.5 51a5.5 4.5 0 0 1 11 0" fill="none" stroke="#260058" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M46 58h8l-4 6z" fill="#c98a1b"/>
+          <ellipse cx="22" cy="68" rx="7.5" ry="15" fill="#573494" transform="rotate(14 22 68)"/>
+          <ellipse class="wing" cx="78" cy="68" rx="7.5" ry="15" fill="#573494" transform="rotate(-14 78 68)"/>
+          <path d="M50 13l24 8-24 8-24-8z" fill="#260058"/><rect x="38" y="23" width="24" height="9" rx="3" fill="#260058"/>
+          <path d="M50 21l20 2v10" fill="none" stroke="#c98a1b" stroke-width="1.6"/><circle cx="70" cy="34" r="2" fill="#c98a1b"/>
+        </g>
+        <g class="thumb"><circle cx="80" cy="80" r="17" fill="#1e7a3a"/><path d="M73 78h3.5v10H73zM78 88V78l4-7c2.5 0 3 1.8 2.5 3.5L84 77h5.5c1.5 0 2 1 1.7 2.3l-1.7 7c-.3 1.1-1 1.7-2 1.7z" fill="#fff"/></g>
+      </svg>
+    </button>
+    <button id="sign-out" class="ghost" type="button">Sign out</button>
   </header>
   <main>
-    <nav id="tabs" aria-label="Lists"></nav>
-    <p id="message" role="status"></p>
-    <section id="list"></section>
+    <div id="tip" hidden>
+      <button id="tip-text" type="button"></button>
+      <button id="tip-close" type="button" aria-label="Hide tip">✕</button>
+    </div>
+
+    <div id="bento">
+      <section class="tile main">
+        <span id="alert" hidden>Busy queue</span>
+        <strong id="n-pending">—</strong><span>Waiting for review</span>
+        <button type="button" data-open="pending">Start verifying</button>
+      </section>
+      <section class="tile parents"><div class="spark" id="s-parents"></div><strong id="n-parents">—</strong><span>Parents</span><em id="w-parents"></em></section>
+      <section class="tile live"><div class="spark" id="s-live"></div><strong id="n-live">—</strong><span>Live academies</span><em id="w-live"></em><button type="button" data-open="active">View academies</button></section>
+      <section class="tile reviews"><strong id="n-reviews">—</strong><span>Reviews</span><button type="button" data-open="reviews">Read reviews</button></section>
+    </div>
+
+    <section id="queue" aria-label="Moderation queue">
+      <nav id="tabs" aria-label="Lists"></nav>
+      <div id="filters">
+        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+        <select id="city" aria-label="City"></select>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="list"></div>
+    </section>
   </main>
 </div>
 
