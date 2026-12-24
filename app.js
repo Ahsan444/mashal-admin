@@ -76,24 +76,6 @@ async function api(path, options) {
   return request(path, { ...options, token: session.access_token });
 }
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let sceneTimer = 0;
-
-// The login owl: 'hunt' and 'look' search, 'found' celebrates, 'lost' shakes its head.
-function scene(state, text) {
-  clearTimeout(sceneTimer);
-  $('scene').dataset.state = state;
-  $('scene-text').textContent = text;
-  $('scene-owl').dataset.mood = state === 'found' ? 'cheering' : 'idle';
-}
-
-function hunt() {
-  const found = () => scene('found', 'Found one!');
-  if (calm.matches) return found();
-  scene('hunt', 'Looking for academies…');
-  sceneTimer = setTimeout(found, 2600);
-}
-
 function showLogin(error = '') {
   saveSession(null);
   loadId++;
@@ -105,6 +87,7 @@ function showLogin(error = '') {
   $('suspend').close();
   $('app').hidden = true;
   $('login').hidden = false;
+  stayOnLogin();
   $('login-error').textContent = error;
   if (error) scene('lost', "Let's try that again");
   else hunt();
@@ -126,13 +109,11 @@ async function start() {
   if (rows[0]?.role !== 'admin') return showLogin('This account is not an admin.');
   if (!$('login').hidden) {
     scene('found', 'Welcome back!');
-    if (!calm.matches) await new Promise((done) => setTimeout(done, 1100));
+    if (!calm.matches) await new Promise((done) => setTimeout(done, 1300));
   }
-  $('login').hidden = true;
-  $('app').hidden = false;
   $('welcome').textContent = `Welcome back, ${rows[0].full_name?.trim().split(' ')[0] || 'Admin'}`;
   tipHidden = false;
-  hop();
+  openDashboard();
   await refresh();
 }
 
@@ -427,9 +408,6 @@ setInterval(async () => {
   await loadMetrics();
   if (session && !$('suspend').open && counts?.[tab] !== before) load(true);
 }, 60000);
-
-// The login scene uses the same owl as the header.
-$('scene-owl').append(...$('owl').querySelector('svg').cloneNode(true).children);
 
 $('suspend-cancel').onclick = () => $('suspend').close();
 

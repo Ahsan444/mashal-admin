@@ -7,36 +7,53 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Mashal admin</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="login" hidden>
   <div id="scene" aria-hidden="true">
     <div class="stage">
       <svg viewBox="0 0 480 340">
-        <g fill="#fff"><circle cx="40" cy="60" r="2"/><circle cx="118" cy="22" r="1.5"/><circle cx="372" cy="38" r="2"/><circle cx="446" cy="96" r="1.5"/><circle cx="300" cy="-30" r="1.5"/><circle cx="150" cy="-70" r="2"/><circle cx="420" cy="-90" r="1.5"/><circle cx="20" cy="-110" r="1.5"/></g>
-        <circle cx="232" cy="205" r="98" fill="#ffd98a"/>
-        <path d="M-900 262C-300 190 120 236 250 246S700 190 1400 250V2000H-900z" fill="#56309a"/>
-        <g fill="#3d1f78"><path d="M36 238v-40l30-18 30 18v40zM402 236v-34l28-17 28 17v34z"/><path d="M65 182v-20h2v20zM429 187v-18h2v18z"/></g>
-        <path d="M67 162l15 5-15 6zM431 169l13 4-13 5z" fill="#ffc94a"/>
-        <path d="M48 206h9v10h-9zM75 206h9v10h-9zM60 222h12v16H60zM413 210h8v9h-8zM439 210h8v9h-8zM425 221h11v15h-11z" fill="#ffd98a"/>
+        <defs>
+          <radialGradient id="glow"><stop offset=".55" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6a42b4"/><stop offset="1" stop-color="#4a2888"/></linearGradient>
+          <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dccbf8"/><stop offset=".035" stop-color="#cdb5f2"/></linearGradient>
+          <clipPath id="glass"><circle r="18.5"/></clipPath>
+        </defs>
+        <g class="stars" data-depth=".02" fill="#fff"><circle cx="40" cy="60" r="2"/><circle cx="118" cy="22" r="1.5"/><circle cx="372" cy="38" r="2"/><circle cx="446" cy="96" r="1.5"/><circle cx="300" cy="-30" r="1.5"/><circle cx="150" cy="-70" r="2"/><circle cx="420" cy="-90" r="1.5"/><circle cx="20" cy="-110" r="1.5"/><circle cx="-40" cy="10" r="1.5"/><circle cx="520" cy="-10" r="2"/></g>
+        <g data-depth=".04"><circle cx="240" cy="190" r="160" fill="url(#glow)"/><circle cx="240" cy="190" r="92" fill="#ffe3a6"/><g fill="#f7cf80"><circle cx="205" cy="150" r="11"/><circle cx="284" cy="142" r="7"/><circle cx="262" cy="124" r="4"/></g></g>
+        <g data-depth=".07" data-drift="46" fill="#fff" opacity=".16"><path d="M20 112h92a13 13 0 0 0-8-24 22 22 0 0 0-41-7 17 17 0 0 0-27 9 11 11 0 0 0-16 22zM352 84h76a11 11 0 0 0-7-20 18 18 0 0 0-34-6 14 14 0 0 0-22 8 9 9 0 0 0-13 18z"/></g>
+        <g data-depth=".14">
+          <path d="M-900 262C-300 190 120 236 250 246S700 190 1400 250V312H-900z" fill="url(#far)"/>
+          <g fill="#3d1f78"><path d="M36 250v-52l30-18 30 18v52zM402 250v-48l28-17 28 17v48z"/><path d="M65 182v-22h2v22zM429 187v-20h2v20z"/></g>
+          <g fill="#ffc94a"><g transform="translate(67 160)"><path class="flag" d="M0 0q8 1 16 5-8 3-16 6z"/></g><g transform="translate(431 167)"><path class="flag" d="M0 0q7 1 14 4.5-7 3-14 5.5z"/></g></g>
+          <path d="M48 206h9v10h-9zM75 206h9v10h-9zM60 222h12v18H60zM413 210h8v9h-8zM439 210h8v9h-8zM425 221h11v17h-11z" fill="#ffd98a"/>
+        </g>
         <g class="found-pin">
-          <circle class="ring" cx="366" cy="212" r="26" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle class="ring" cx="366" cy="212" r="26" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>
           <path d="M366 266c-5-14-27-28-27-52a27 27 0 0 1 54 0c0 24-22 38-27 52z" fill="#ffc94a"/>
           <circle cx="366" cy="213" r="18" fill="#fff"/>
           <path d="M366 203l15 6-15 6-15-6zM357 214v6c5 4 13 4 18 0v-6l-9 4z" fill="#56309a"/>
         </g>
-        <path d="M-900 300Q240 206 1400 300V2000H-900z" fill="#cdb5f2"/>
-        <g fill="#9b78d8"><circle cx="340" cy="262" r="15"/><circle cx="362" cy="256" r="19"/><circle cx="386" cy="262" r="15"/><circle cx="104" cy="268" r="12"/><circle cx="122" cy="264" r="15"/></g>
-        <g class="walker"><g class="bob">
-          <svg id="scene-owl" class="owl" x="168" y="146" width="128" height="128" viewBox="0 0 100 100"></svg>
-          <g class="lens">
-            <path d="M283 246l10-14" stroke="#7a4a12" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="304" cy="215" r="20" fill="#fff" fill-opacity=".45" stroke="#c98a1b" stroke-width="6"/>
-            <path d="M293 210a13 13 0 0 1 9-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g></g>
-        <g class="confetti"><rect/><circle/><rect/><circle/><rect/><circle/><rect/><circle/><rect/><circle/></g>
+        <path d="M-900 300Q240 206 1400 300V2000H-900z" fill="url(#near)"/>
+        <g fill="#9b78d8"><path d="M325 274a14 14 0 0 1 8-26 20 20 0 0 1 37-5 17 17 0 0 1 25 12 11 11 0 0 1 3 19zM88 278a11 11 0 0 1 8-20 16 16 0 0 1 29-2 12 12 0 0 1 11 22z"/></g>
+        <g stroke="#a98be0" stroke-width="2" stroke-linecap="round" fill="none"><path d="M30 292q-2-7-5-9m5 9q0-8 2-11m-2 11q4-5 7-6M196 300q-2-7-5-9m5 9q0-8 2-11m-2 11q4-5 7-6M440 290q-2-7-5-9m5 9q0-8 2-11m-2 11q4-5 7-6"/></g>
+        <ellipse class="shadow" rx="33" ry="5" fill="#3d1f78" opacity=".22"/>
+        <g class="walker">
+          <svg id="scene-owl" class="owl" x="168" y="146" width="128" height="128" viewBox="0 0 100 100" overflow="visible"></svg>
+        </g>
+        <g class="confetti"></g>
+        <g class="lens">
+          <path class="handle" d="M0 21v19" stroke="#7a4a12" stroke-width="6.5" stroke-linecap="round"/>
+          <circle r="19" fill="#fff" fill-opacity=".35"/>
+          <g clip-path="url(#glass)"><g class="big-eye">
+            <circle r="30" fill="#6a3fb5"/><circle r="11" fill="#fff" stroke="#260058" stroke-width="2"/>
+            <g class="big-pupil"><circle r="5" fill="#260058"/><circle cx="1.7" cy="-1.8" r="1.4" fill="#fff"/></g>
+            <circle class="big-lid" r="12" fill="#7d55c4"/>
+          </g></g>
+          <circle r="19" fill="none" stroke="#c98a1b" stroke-width="4.5"/>
+          <path d="M-13-5a14 14 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+        </g>
       </svg>
       <p id="scene-text"></p>
     </div>
@@ -65,17 +82,18 @@
           <path d="M36 34 23 22l2 18zM64 34l13-12-2 18z" fill="#6a3fb5"/>
           <ellipse cx="50" cy="62" rx="30" ry="32" fill="#6a3fb5"/>
           <ellipse cx="50" cy="71" rx="19" ry="20" fill="#ebddff"/>
-          <ellipse cx="42" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
-          <ellipse cx="58" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
+          <ellipse class="foot" cx="42" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
+          <ellipse class="foot" cx="58" cy="93" rx="5" ry="2.5" fill="#c98a1b"/>
           <circle cx="38" cy="49" r="11" fill="#fff" stroke="#260058" stroke-width="2.2"/>
           <circle cx="62" cy="49" r="11" fill="#fff" stroke="#260058" stroke-width="2.2"/>
           <g class="pupils"><circle cx="38" cy="49" r="4.6" fill="#260058"/><circle cx="62" cy="49" r="4.6" fill="#260058"/></g>
+          <g class="lids" fill="#7d55c4"><circle cx="38" cy="49" r="10.2"/><circle cx="62" cy="49" r="10.2"/></g>
           <path class="smile" d="M32.5 51a5.5 4.5 0 0 1 11 0M56.5 51a5.5 4.5 0 0 1 11 0" fill="none" stroke="#260058" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M46 58h8l-4 6z" fill="#c98a1b"/>
-          <ellipse cx="22" cy="68" rx="7.5" ry="15" fill="#573494" transform="rotate(14 22 68)"/>
+          <ellipse class="wing" cx="22" cy="68" rx="7.5" ry="15" fill="#573494" transform="rotate(14 22 68)"/>
           <ellipse class="wing" cx="78" cy="68" rx="7.5" ry="15" fill="#573494" transform="rotate(-14 78 68)"/>
           <path d="M50 13l24 8-24 8-24-8z" fill="#260058"/><rect x="38" y="23" width="24" height="9" rx="3" fill="#260058"/>
-          <path d="M50 21l20 2v10" fill="none" stroke="#c98a1b" stroke-width="1.6"/><circle cx="70" cy="34" r="2" fill="#c98a1b"/>
+          <path d="M50 21l20 2" stroke="#c98a1b" stroke-width="1.6"/><g class="tassel"><path d="M70 23v10" stroke="#c98a1b" stroke-width="1.6"/><circle cx="70" cy="34" r="2.2" fill="#c98a1b"/></g>
         </g>
         <g class="thumb"><circle cx="80" cy="80" r="17" fill="#1e7a3a"/><path d="M73 78h3.5v10H73zM78 88V78l4-7c2.5 0 3 1.8 2.5 3.5L84 77h5.5c1.5 0 2 1 1.7 2.3l-1.7 7c-.3 1.1-1 1.7-2 1.7z" fill="#fff"/></g>
       </svg>
@@ -122,6 +140,7 @@
   </form>
 </dialog>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="scene.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
