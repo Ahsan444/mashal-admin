@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Mashal admin</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main id="login" hidden>
@@ -76,6 +76,10 @@
       <h1 id="welcome">Welcome back</h1>
       <p id="health" data-state="checking" role="status">Checking…</p>
     </div>
+    <button id="bell" type="button" popovertarget="inbox" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6z" fill="currentColor"/><path class="clapper" d="M9.5 19a2.5 2.5 0 0 0 5 0z" fill="currentColor"/></svg>
+      <span id="badge" hidden></span>
+    </button>
     <button id="owl" class="owl" type="button" aria-label="Show the owl's tip">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <g class="body">
@@ -129,6 +133,27 @@
   </main>
 </div>
 
+<section id="inbox" popover aria-label="Notifications">
+  <h2>New requests</h2>
+  <div id="inbox-list"></div>
+  <p id="inbox-empty" class="muted">Nothing new. The owl is keeping watch.</p>
+</section>
+
+<div id="snack" inert>
+  <span id="snack-text" role="status"></span>
+  <button id="snack-view" type="button">View</button>
+</div>
+
+<div id="courier" aria-hidden="true" hidden>
+  <div id="bird" class="owl"></div>
+  <svg id="letter" viewBox="0 0 52 36"><rect x="1" y="1" width="50" height="34" rx="4" fill="#fff" stroke="#c98a1b" stroke-width="2"/><path d="M2 3l24 18L50 3" fill="#fff3d6" stroke="#c98a1b" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="21" r="5" fill="#b3365b"/></svg>
+</div>
+<div id="news" inert>
+  <h2>New request!</h2>
+  <p id="news-text" role="status"></p>
+  <div class="actions"><button id="news-view" class="primary" type="button">Review</button><button id="news-close" type="button">Later</button></div>
+</div>
+
 <dialog id="suspend">
   <form id="suspend-form" method="dialog">
     <h2 id="suspend-title"></h2>
@@ -141,6 +166,7 @@
 </dialog>
 <script src="config.js"></script>
 <script src="scene.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="requests.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

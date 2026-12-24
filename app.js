@@ -85,6 +85,7 @@ function showLogin(error = '') {
   counts = null;
   $('list').replaceChildren();
   $('suspend').close();
+  stopRequests();
   $('app').hidden = true;
   $('login').hidden = false;
   stayOnLogin();
@@ -221,7 +222,7 @@ async function loadMetrics() {
   }
 }
 
-const refresh = () => Promise.all([load(), loadMetrics()]);
+const refresh = () => Promise.all([load(), loadMetrics(), checkRequests()]);
 
 // Fills the list for the open tab. `quiet` keeps the current rows up meanwhile.
 async function load(quiet = false) {
@@ -307,6 +308,7 @@ function academyCard(a) {
     actions,
     a.moderation_note && el('p', { className: 'error note' }, `Suspension reason: ${a.moderation_note}`),
     more);
+  card.dataset.id = a.id;
   if (a.status !== 'active') {
     actions.append(el('button', {
       type: 'button', className: 'approve',
@@ -417,6 +419,8 @@ $('sign-out').onclick = async () => {
   // Ends the session on the server too; signed out here either way.
   await request('/auth/v1/logout?scope=local', { method: 'POST', token }).catch(() => {});
 };
+
+wireRequests();
 
 // GitHub Pages cannot send frame-ancestors, so refuse to run inside a frame.
 if (window.top !== window.self) document.body.replaceChildren();
