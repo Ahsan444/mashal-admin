@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Mashal admin</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <main id="login" hidden>
@@ -136,9 +136,9 @@
 </div>
 
 <section id="inbox" popover aria-label="Notifications">
-  <h2>New requests</h2>
+  <div class="top"><h2>New requests</h2><span id="inbox-count"></span></div>
   <div id="inbox-list"></div>
-  <p id="inbox-empty" class="muted">Nothing new. The owl is keeping watch.</p>
+  <p id="inbox-empty"><strong>All caught up</strong>The owl will bring new requests here.</p>
 </section>
 
 <div id="snack" inert>
@@ -151,8 +151,8 @@
   <svg id="letter" viewBox="0 0 52 36"><rect x="1" y="1" width="50" height="34" rx="4" fill="#fff" stroke="#c98a1b" stroke-width="2"/><path d="M2 3l24 18L50 3" fill="#fff3d6" stroke="#c98a1b" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="21" r="5" fill="#b3365b"/></svg>
 </div>
 <div id="news" inert>
-  <h2>New request!</h2>
-  <p id="news-text" role="status"></p>
+  <h2>New request</h2>
+  <div class="top"><div id="news-photo"></div><p id="news-text" role="status"></p></div>
   <div class="actions"><button id="news-view" class="primary" type="button">Review</button><button id="news-close" type="button">Later</button></div>
 </div>
 
@@ -168,7 +168,7 @@
 </dialog>
 <script src="config.js"></script>
 <script src="scene.js?v=3"></script>
-<script src="requests.js?v=8"></script>
-<script src="app.js?v=9"></script>
+<script src="requests.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

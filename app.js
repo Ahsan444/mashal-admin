@@ -371,13 +371,16 @@ function decisions(a, within) {
   return buttons;
 }
 
+// The small photo, or the first letter of the name.
+const thumb = (a) => (a.cover_image_url
+  ? el('img', { className: 'thumb-img', src: a.cover_image_url, alt: '', loading: 'lazy' })
+  : el('div', { className: 'thumb-img', ariaHidden: 'true' }, a.name.trim().charAt(0).toUpperCase()));
+
 function academyCard(a) {
   const day = (d) => new Date(d).toLocaleDateString(undefined, { dateStyle: 'medium' });
   const actions = el('div', { className: 'actions' });
   const card = el('article', {},
-    a.cover_image_url
-      ? el('img', { className: 'thumb-img', src: a.cover_image_url, alt: '', loading: 'lazy' })
-      : el('div', { className: 'thumb-img', ariaHidden: 'true' }, a.name.trim().charAt(0).toUpperCase()),
+    thumb(a),
     el('div', { className: 'meta' },
       el('h2', {}, a.name),
       el('p', { className: 'muted' }, `${a.city} · Joined ${day(a.created_at)}`),

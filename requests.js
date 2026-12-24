@@ -18,7 +18,7 @@ async function checkRequests() {
   const id = ++checkId;
   let found;
   try {
-    found = await api('/rest/v1/academies?select=id,name,city,updated_at&status=eq.pending&order=updated_at.desc&limit=1000');
+    found = await api('/rest/v1/academies?select=id,name,city,cover_image_url,updated_at&status=eq.pending&order=updated_at.desc&limit=1000');
   } catch (e) {
     // Being offline is already shown under the title.
     if (id === checkId && e.status === 401) showLogin('Your session ended. Sign in again.');
@@ -71,9 +71,12 @@ function ago(date) {
 
 function drawInbox() {
   const fresh = new Set(unread().map((r) => r.id));
+  $('inbox-count').hidden = !fresh.size;
+  $('inbox-count').textContent = `${fresh.size} new`;
   $('inbox-list').replaceChildren(...(requests ?? []).map((r) => el('button', {
     type: 'button', className: fresh.has(r.id) ? 'fresh' : '', onclick: () => { $('inbox').hidePopover(); showRequest(r.id); },
-  }, el('strong', {}, r.name), el('span', {}, `${fresh.has(r.id) ? 'New · ' : ''}${r.city} · ${ago(r.updated_at)}`))));
+  }, thumb(r), el('span', {}, el('strong', {}, r.name), `${r.city} · ${ago(r.updated_at)}`),
+  fresh.has(r.id) ? el('i', { role: 'img', ariaLabel: 'New' }) : null)));
   $('inbox-empty').hidden = !!requests?.length;
 }
 
@@ -157,7 +160,8 @@ function stage(name) {
   if (name === 'say') {
     const [, y, size] = SPOTS.perch();
     $('news').style.top = `${y + size * .5 + 42}px`;
-    $('news-text').textContent = `${air.request.name}, ${air.request.city}`;
+    $('news-photo').replaceChildren(thumb(air.request));
+    $('news-text').replaceChildren(el('strong', {}, air.request.name), air.request.city);
   }
   if (name === 'drop') $('bird').dataset.mood = 'cheering';
   if (name === 'home') { air.dropped = true; drawBell(); ring(); }
