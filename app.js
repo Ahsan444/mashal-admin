@@ -307,16 +307,15 @@ function openDetails(a) {
   const photo = a.cover_image_url?.startsWith(`${URL_BASE}/`) && link(a.cover_image_url, '');
   if (photo) {
     photo.className = 'cover';
-    photo.append(el('img', { src: a.cover_image_url, alt: `Cover photo of ${a.name}` }), el('span', {}, 'View full photo'));
+    photo.append(el('img', { src: a.cover_image_url, alt: `Cover photo of ${a.name}, open full size` }));
   }
 
   $('details').replaceChildren(
     el('button', { type: 'button', className: 'back', onclick: leaveDetails }, `← ${TABS[a.status]}`),
-    el('div', { className: 'title' }, title,
+    el('div', { className: 'top' }, photo || null, el('div', { className: 'title' }, title,
       el('span', { className: `chip ${a.status}` }, STATUS[a.status]),
-      el('p', { className: 'muted' }, `${a.city} · ${GENDER[a.gender_type] ?? a.gender_type} · Joined ${joined}`)),
+      el('p', { className: 'muted' }, `${a.city} · ${GENDER[a.gender_type] ?? a.gender_type} · Joined ${joined}`))),
     ...(a.moderation_note ? [el('p', { className: 'reason' }, `Suspended: ${a.moderation_note}`)] : []),
-    ...(photo ? [photo] : []),
     el('div', { className: 'columns' },
       el('div', {},
         el('section', {}, el('h3', {}, 'Contact'),

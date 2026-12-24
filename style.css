@@ -195,10 +195,10 @@ article .actions, article .note { grid-column: 1 / -1; }
 .title .chip { margin: 0; }
 .title p { flex-basis: 100%; }
 .reason { padding: .75rem 1rem; border-radius: 12px; background: #fce5e3; color: #7d1712; font-weight: 600; }
-.cover { position: relative; display: block; height: clamp(11rem, 26vw, 17rem); border-radius: 16px; overflow: hidden; background: var(--accent-soft); }
-.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out; }
-.cover:hover img { transform: scale(1.02); }
-.cover span { position: absolute; bottom: .75rem; inset-inline-end: .75rem; padding: .35rem .8rem; border-radius: 99px; background: rgb(38 0 88 / .8); color: #fff; font-size: .875rem; font-weight: 600; }
+.top { display: flex; align-items: center; gap: 1rem; }
+.title { min-width: 0; }
+.cover { flex: none; width: 8rem; height: 6rem; border-radius: 14px; overflow: hidden; background: var(--accent-soft); }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .columns, .columns > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
 .row + .row { border-top: 1px solid var(--line); }
@@ -213,13 +213,14 @@ a.button:hover { background: var(--accent-soft); }
 .decide .error { flex-basis: 100%; }
 .decide button { flex: 1; min-height: 48px; }
 @media (max-width: 46rem) {
+  .cover { align-self: start; width: 5rem; height: 5rem; }
   /* The decision stays in reach at the bottom of the screen. */
   .decide { position: sticky; bottom: 0; margin: 0 -1.25rem -1.25rem; padding: .75rem 1.25rem max(.75rem, env(safe-area-inset-bottom)); border-radius: 0 0 var(--radius) var(--radius); background: #fff; box-shadow: 0 -8px 20px rgb(38 0 88 / .08); }
 }
 @media (min-width: 46.01rem) {
   #details { grid-template-columns: minmax(0, 1fr) auto; padding: 1.5rem; }
   #details > * { grid-column: 1 / -1; }
-  #details > .title { grid-area: 2 / 1; }
+  #details > .top { grid-area: 2 / 1; }
   #details > .decide { grid-area: 2 / 2; align-self: start; max-width: 18rem; }
   .decide button { min-width: 8rem; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
