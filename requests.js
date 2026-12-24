@@ -83,14 +83,13 @@ function markSeen(list) {
   drawBell();
 }
 
-// Opens the pending list at one academy and lights it up for a moment.
+// Opens one academy's page, with the pending list to go back to.
 async function showRequest(id) {
   markSeen(requests?.filter((r) => r.id === id) ?? []);
-  await jumpTo('pending');
-  const card = [...$('list').children].find((c) => c.dataset.id === id);
-  if (!card) return;
-  card.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-  card.classList.add('lit');
+  await open('pending');
+  const academy = rows.find((r) => r.id === id);
+  if (academy) openDetails(academy);
+  else jumpTo('pending');
 }
 
 function snack(arrived) {

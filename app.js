@@ -16,6 +16,8 @@ let counts = null;
 let tipHidden = false;
 let reactionTimer = 0;
 let refreshing = null;
+let viewing = null; // Id of the academy whose page is open.
+let listScroll = 0;
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -85,6 +87,8 @@ function showLogin(error = '') {
   counts = null;
   $('list').replaceChildren();
   $('suspend').close();
+  leaveDetails();
+  $('app').classList.remove('settled');
   stopRequests();
   $('app').hidden = true;
   $('login').hidden = false;
@@ -98,6 +102,7 @@ function fail(e) {
   if (e.status === 401) return showLogin('Your session ended. Sign in again.');
   $('message').className = 'error';
   $('message').textContent = e.message;
+  if (viewing) $('details-error').textContent = e.message; // The list is hidden then.
 }
 
 function say(text) {
@@ -278,53 +283,111 @@ async function act(card, change, done, cheer = false) {
   }
 }
 
-const setStatus = (id, status, note = null) => api('/rest/v1/rpc/admin_set_academy_status', {
-  method: 'POST', body: { p_academy_id: id, p_status: status, p_note: note },
-});
+async function setStatus(id, status, note = null) {
+  await api('/rest/v1/rpc/admin_set_academy_status', {
+    method: 'POST', body: { p_academy_id: id, p_status: status, p_note: note },
+  });
+  leaveDetails();
+}
+
+// 03101234567 and +923101234567 are the same number.
+const international = (phone) => phone.replace(/\D/g, '').replace(/^0/, '92');
+const spaced = (phone) => `+${international(phone)}`.replace(/^(\+92)(\d{3})/, '$1 $2 ');
+const link = (href, text) => el('a', { href, ...(href.startsWith('https') && { target: '_blank', rel: 'noopener noreferrer' }) }, text);
+
+// One academy on its own page, in place of the dashboard.
+function openDetails(a) {
+  const row = (label, value, href, action) => el('div', { className: 'row' },
+    el('div', {}, el('span', { className: 'muted' }, label), el('strong', {}, value)),
+    Object.assign(link(href, action), { className: 'button' }));
+  const fees = [...a.fees].sort((x, y) => x.position - y.position);
+  const joined = new Date(a.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' });
+  const title = el('h2', { tabIndex: -1 }, a.name);
+  // The owner sets this address, so only link to our own storage.
+  const photo = a.cover_image_url?.startsWith(`${URL_BASE}/`) && link(a.cover_image_url, '');
+  if (photo) {
+    photo.className = 'cover';
+    photo.append(el('img', { src: a.cover_image_url, alt: `Cover photo of ${a.name}` }), el('span', {}, 'View full photo'));
+  }
+
+  $('details').replaceChildren(
+    el('button', { type: 'button', className: 'back', onclick: leaveDetails }, `← ${TABS[a.status]}`),
+    el('div', { className: 'title' }, title,
+      el('span', { className: `chip ${a.status}` }, STATUS[a.status]),
+      el('p', { className: 'muted' }, `${a.city} · ${GENDER[a.gender_type] ?? a.gender_type} · Joined ${joined}`)),
+    ...(a.moderation_note ? [el('p', { className: 'reason' }, `Suspended: ${a.moderation_note}`)] : []),
+    ...(photo ? [photo] : []),
+    el('div', { className: 'columns' },
+      el('div', {},
+        el('section', {}, el('h3', {}, 'Contact'),
+          row('Address', a.address, `https://www.google.com/maps/search/?api=1&query=${Number(a.lat)},${Number(a.lng)}`, 'Google Maps'),
+          row('Phone', spaced(a.phone), `tel:+${international(a.phone)}`, 'Call'),
+          a.whatsapp ? row('WhatsApp', spaced(a.whatsapp), `https://wa.me/${international(a.whatsapp)}`, 'Message') : null),
+        a.description ? el('section', {}, el('h3', {}, 'About'), el('p', {}, a.description)) : null),
+      el('section', {}, el('h3', {}, 'Monthly fees'),
+        ...(fees.length
+          ? fees.map((f) => el('div', { className: 'row' }, el('span', {}, f.title), el('strong', {}, `Rs ${f.monthly_fee.toLocaleString('en-PK')}`)))
+          : [el('p', { className: 'muted' }, 'None listed.')]))),
+    el('div', { className: 'decide' }, el('p', { id: 'details-error', className: 'error', role: 'alert' }), ...decisions(a, $('details'))));
+
+  if (!viewing) {
+    listScroll = scrollY;
+    history.pushState('details', ''); // So the browser's Back returns to the list.
+  }
+  viewing = a.id;
+  $('app').classList.add('viewing', 'settled');
+  $('details').hidden = false;
+  scrollTo(0, 0);
+  title.focus({ preventScroll: true });
+}
+
+function hideDetails() {
+  if (!viewing) return;
+  const id = viewing;
+  viewing = null;
+  $('details').hidden = true;
+  $('app').classList.remove('viewing');
+  scrollTo(0, listScroll);
+  document.querySelector(`[data-details="${id}"]`)?.focus({ preventScroll: true });
+}
+
+function leaveDetails() {
+  if (!viewing) return;
+  hideDetails();
+  history.back();
+}
+
+// Approve and Suspend, whichever apply. `within` has its buttons switched off meanwhile.
+function decisions(a, within) {
+  const buttons = [];
+  if (a.status !== 'active') {
+    buttons.push(el('button', {
+      type: 'button', className: 'approve',
+      onclick: () => act(within, () => setStatus(a.id, 'active'), `${a.name} is live now.`, true),
+    }, 'Approve'));
+  }
+  if (a.status !== 'suspended') {
+    buttons.push(el('button', { type: 'button', className: 'danger', onclick: () => askSuspend(a, within) }, 'Suspend'));
+  }
+  return buttons;
+}
 
 function academyCard(a) {
-  const fees = [...a.fees].sort((x, y) => x.position - y.position)
-    .map((f) => `${f.title}: Rs ${f.monthly_fee.toLocaleString('en-PK')}/month`).join('\n');
   const day = (d) => new Date(d).toLocaleDateString(undefined, { dateStyle: 'medium' });
   const actions = el('div', { className: 'actions' });
-  const more = el('div', { className: 'more', hidden: true },
-    el('p', {}, `${a.address}, ${a.city} · ${GENDER[a.gender_type] ?? a.gender_type}`),
-    el('p', {}, `Phone: ${a.phone}${a.whatsapp ? ` · WhatsApp: ${a.whatsapp}` : ''}`),
-    el('p', {}, a.description || 'No description.'),
-    el('p', {}, fees || 'No fees listed.'),
-    el('p', { className: 'muted' }, `Updated ${new Date(a.updated_at).toLocaleString()}`),
-    el('a', {
-      href: `https://www.google.com/maps/search/?api=1&query=${Number(a.lat)},${Number(a.lng)}`,
-      target: '_blank', rel: 'noopener noreferrer',
-    }, 'Open in Google Maps'));
   const card = el('article', {},
     a.cover_image_url
       ? el('img', { className: 'thumb-img', src: a.cover_image_url, alt: '', loading: 'lazy' })
       : el('div', { className: 'thumb-img', ariaHidden: 'true' }, a.name.trim().charAt(0).toUpperCase()),
     el('div', { className: 'meta' },
       el('h2', {}, a.name),
-      el('p', { className: 'muted' }, `${a.city} · Joined ${day(a.created_at)}`)),
-    el('span', { className: `chip ${a.status}` }, STATUS[a.status]),
+      el('p', { className: 'muted' }, `${a.city} · Joined ${day(a.created_at)}`),
+      el('span', { className: `chip ${a.status}` }, STATUS[a.status])),
     actions,
-    a.moderation_note && el('p', { className: 'error note' }, `Suspension reason: ${a.moderation_note}`),
-    more);
-  card.dataset.id = a.id;
-  if (a.status !== 'active') {
-    actions.append(el('button', {
-      type: 'button', className: 'approve',
-      onclick: () => act(card, () => setStatus(a.id, 'active'), `${a.name} is live now.`, true),
-    }, 'Approve'));
-  }
-  if (a.status !== 'suspended') {
-    actions.append(el('button', { type: 'button', className: 'danger', onclick: () => askSuspend(a, card) }, 'Suspend'));
-  }
-  const toggle = el('button', { type: 'button', ariaExpanded: 'false' }, 'Details');
-  toggle.onclick = () => {
-    more.hidden = !more.hidden;
-    toggle.ariaExpanded = String(!more.hidden);
-    toggle.textContent = more.hidden ? 'Details' : 'Hide details';
-  };
-  actions.append(toggle);
+    a.moderation_note && el('p', { className: 'error note' }, `Suspension reason: ${a.moderation_note}`));
+  const details = el('button', { type: 'button', onclick: () => openDetails(a) }, 'Details');
+  details.dataset.details = a.id;
+  actions.append(...decisions(a, card), details);
   return card;
 }
 
@@ -394,6 +457,7 @@ $('tip-close').onclick = () => {
   drawTip();
 };
 const jumpTo = async (id) => {
+  leaveDetails();
   const scroll = () => $('queue').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
   const loaded = open(id);
   scroll();
@@ -411,6 +475,8 @@ setInterval(async () => {
   if (session && !$('suspend').open && counts?.[tab] !== before) load(true);
 }, 60000);
 
+history.scrollRestoration = 'manual';
+addEventListener('popstate', hideDetails);
 $('suspend-cancel').onclick = () => $('suspend').close();
 
 $('sign-out').onclick = async () => {
