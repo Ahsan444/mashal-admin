@@ -19,8 +19,53 @@ button.danger { color: var(--danger); border-color: var(--danger); }
 .error { color: var(--danger); font-weight: 600; }
 .error:empty, #message:empty { display: none; }
 
-#login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
-#login form { width: min(24rem, 100%); background: #fff; padding: 1.5rem; border-radius: var(--radius); box-shadow: 0 6px 24px rgb(106 63 181 / .1); }
+/* Login: the owl hunts for a hidden academy pin, finds it and celebrates. */
+#login { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: #cdb5f2; }
+#scene { overflow: hidden; background: linear-gradient(#2b1457, #7d52c7 75%); display: grid; place-items: end center; padding-top: 1rem; }
+.stage { position: relative; width: min(30rem, 100%); aspect-ratio: 480 / 325; }
+.stage > svg { display: block; width: 100%; overflow: visible; }
+#scene-text { position: absolute; top: 6%; left: 50%; translate: -50% 0; margin: 0; padding: .4rem 1rem; border-radius: 99px; background: #fff; color: #260058; font-weight: 600; white-space: nowrap; }
+#login form { position: relative; justify-self: center; align-self: start; width: min(24rem, calc(100% - 2rem)); margin: -1.25rem 0 1.5rem; background: #fff; padding: 1.5rem; border-radius: var(--radius); box-shadow: 0 12px 32px rgb(38 0 88 / .22); animation: rise .4s ease-out; }
+#login h1 { font-size: 1.6rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+#scene .thumb { display: none; }
+#scene .body, .lens, .found-pin, .ring, .confetti > * { transform-box: fill-box; }
+.lens { transform-origin: 0 100%; transition: transform .3s ease-out; }
+.found-pin { transform: translateY(100px); transition: transform .25s ease-in; }
+.ring { opacity: 0; transform-origin: center; }
+.confetti > * { opacity: 0; transform-origin: center; width: 8px; height: 11px; r: 4.5px; x: 296px; y: 170px; cx: 300px; cy: 175px; fill: #ffc94a; }
+.confetti > :nth-child(3n) { fill: #ff8fb0; }
+.confetti > :nth-child(3n + 1) { fill: #7be495; }
+.confetti > :nth-child(1) { --to: -150px, -70px; } .confetti > :nth-child(2) { --to: -105px, -115px; }
+.confetti > :nth-child(3) { --to: -60px, -80px; } .confetti > :nth-child(4) { --to: -25px, -130px; }
+.confetti > :nth-child(5) { --to: 15px, -95px; } .confetti > :nth-child(6) { --to: 50px, -135px; }
+.confetti > :nth-child(7) { --to: 85px, -85px; } .confetti > :nth-child(8) { --to: 120px, -110px; }
+.confetti > :nth-child(9) { --to: 150px, -55px; } .confetti > :nth-child(10) { --to: -170px, -25px; }
+
+#scene[data-state=hunt] .walker { animation: walk 2.6s ease-in-out both; }
+#scene[data-state=hunt] .bob { animation: bob .26s ease-in-out 10 alternate; }
+#scene:is([data-state=hunt], [data-state=look]) .lens { animation: sweep .65s ease-in-out infinite alternate; }
+#scene:is([data-state=hunt], [data-state=look]) .pupils { animation: glance .65s ease-in-out infinite alternate; }
+#scene[data-state=found] .found-pin { transform: none; transition: transform .4s cubic-bezier(.2, .9, .3, 1); }
+#scene[data-state=found] .ring { animation: ring .8s ease-out .2s 2; }
+#scene[data-state=found] .lens { transform: translateY(-14px) rotate(-22deg); }
+#scene[data-state=found] .bob { animation: joy .4s ease-out 3; }
+#scene[data-state=found] .confetti > * { animation: burst 1.3s ease-out .1s; }
+#scene[data-state=lost] .bob { animation: no .3s ease-in-out 2; }
+@keyframes walk { 0% { transform: translateX(-250px); } 35%, 50% { transform: translateX(-120px); } 90%, 100% { transform: none; } }
+@keyframes bob { to { transform: translateY(-5px); } }
+@keyframes sweep { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes glance { from { transform: translate(-3px, 1px); } to { transform: translate(4px, 1px); } }
+@keyframes ring { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(2.4); } }
+@keyframes joy { 40% { transform: translateY(-22px); } }
+@keyframes no { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@keyframes burst { 15% { opacity: 1; } 55% { opacity: 1; transform: translate(var(--to)) rotate(220deg); } 100% { opacity: 0; transform: translate(var(--to)) translateY(90px) rotate(420deg); } }
+@media (min-width: 52rem) {
+  #login { grid-template: 1fr / 1.2fr 1fr; background: #f7f4fa; }
+  #scene { padding-bottom: 14vh; }
+  .stage { width: min(38rem, 100%); }
+  #login form { align-self: center; margin: 1.5rem; }
+}
 
 header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .75rem; padding: .75rem max(1rem, calc(50vw - 35rem)); background: var(--accent); color: #fff; border-radius: 0 0 24px 24px; }
 .who { flex: 1; min-width: 0; }
@@ -31,16 +76,16 @@ header { position: sticky; top: 0; z-index: 1; display: flex; align-items: cente
 button.ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .6); }
 #owl { flex: none; width: 56px; height: 56px; padding: 3px; border: 0; border-radius: 50%; background: #fff; }
 #owl svg { display: block; width: 100%; height: 100%; overflow: visible; }
-#owl .body, #owl .wing, #owl .thumb { transform-box: fill-box; }
-#owl .body { transform-origin: 50% 100%; transition: transform .3s ease; }
-#owl .pupils { transition: transform .3s ease; }
-#owl .smile { visibility: hidden; }
-#owl .thumb { transform: scale(0); transform-origin: center; transition: transform .25s ease-out; }
-#owl[data-mood=thinking] .pupils { transform: translate(2px, -3px); }
-#owl[data-mood=thinking] .body { transform: rotate(6deg); }
-#owl[data-mood=cheering] .pupils { visibility: hidden; }
-#owl[data-mood=cheering] .smile { visibility: visible; }
-#owl[data-mood=cheering] .thumb { transform: scale(1); }
+.owl .body, .owl .wing, .owl .thumb { transform-box: fill-box; }
+.owl .body { transform-origin: 50% 100%; transition: transform .3s ease; }
+.owl .pupils { transition: transform .3s ease; }
+.owl .smile { visibility: hidden; }
+.owl .thumb { transform: scale(0); transform-origin: center; transition: transform .25s ease-out; }
+.owl[data-mood=thinking] .pupils { transform: translate(2px, -3px); }
+.owl[data-mood=thinking] .body { transform: rotate(6deg); }
+.owl[data-mood=cheering] .pupils { visibility: hidden; }
+.owl[data-mood=cheering] .smile { visibility: visible; }
+.owl[data-mood=cheering] .thumb { transform: scale(1); }
 #owl.hop .body { animation: hop .4s ease-out; }
 @keyframes hop { 30% { transform: scale(1.06, .9); } 65% { transform: scale(.97, 1.06); } }
 

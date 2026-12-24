@@ -76,6 +76,24 @@ async function api(path, options) {
   return request(path, { ...options, token: session.access_token });
 }
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let sceneTimer = 0;
+
+// The login owl: 'hunt' and 'look' search, 'found' celebrates, 'lost' shakes its head.
+function scene(state, text) {
+  clearTimeout(sceneTimer);
+  $('scene').dataset.state = state;
+  $('scene-text').textContent = text;
+  $('scene-owl').dataset.mood = state === 'found' ? 'cheering' : 'idle';
+}
+
+function hunt() {
+  const found = () => scene('found', 'Found one!');
+  if (calm.matches) return found();
+  scene('hunt', 'Looking for academies…');
+  sceneTimer = setTimeout(found, 2600);
+}
+
 function showLogin(error = '') {
   saveSession(null);
   loadId++;
@@ -88,6 +106,8 @@ function showLogin(error = '') {
   $('app').hidden = true;
   $('login').hidden = false;
   $('login-error').textContent = error;
+  if (error) scene('lost', "Let's try that again");
+  else hunt();
 }
 
 function fail(e) {
@@ -104,6 +124,10 @@ function say(text) {
 async function start() {
   const rows = await api(`/rest/v1/profiles?select=role,full_name&id=eq.${session.uid}`);
   if (rows[0]?.role !== 'admin') return showLogin('This account is not an admin.');
+  if (!$('login').hidden) {
+    scene('found', 'Welcome back!');
+    if (!calm.matches) await new Promise((done) => setTimeout(done, 1100));
+  }
   $('login').hidden = true;
   $('app').hidden = false;
   $('welcome').textContent = `Welcome back, ${rows[0].full_name?.trim().split(' ')[0] || 'Admin'}`;
@@ -360,7 +384,9 @@ $('login-form').onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector('button');
   button.disabled = true;
+  button.textContent = 'Signing in…';
   $('login-error').textContent = '';
+  scene('look', 'Checking…');
   try {
     saveSession(await request('/auth/v1/token?grant_type=password', {
       method: 'POST', body: { email: $('email').value.trim(), password: $('password').value },
@@ -371,6 +397,7 @@ $('login-form').onsubmit = async (e) => {
     showLogin(err.message);
   } finally {
     button.disabled = false;
+    button.textContent = 'Sign in';
   }
 };
 
@@ -384,7 +411,7 @@ $('tip-close').onclick = () => {
   drawTip();
 };
 const jumpTo = async (id) => {
-  const scroll = () => $('queue').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const scroll = () => $('queue').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
   const loaded = open(id);
   scroll();
   await loaded;
@@ -400,6 +427,9 @@ setInterval(async () => {
   await loadMetrics();
   if (session && !$('suspend').open && counts?.[tab] !== before) load(true);
 }, 60000);
+
+// The login scene uses the same owl as the header.
+$('scene-owl').append(...$('owl').querySelector('svg').cloneNode(true).children);
 
 $('suspend-cancel').onclick = () => $('suspend').close();
 
